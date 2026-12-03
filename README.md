@@ -4,28 +4,39 @@
 > 整理日期：2026-12-03
 > 用途：线上会议分享 · 共 11 篇论文 + 8 个代码仓库 + 3 个数据集
 
+## 本仓库内容
+
+| 目录 | 内容 |
+|------|------|
+| `文献PDF/` | **11 篇论文全文 PDF**，按编号命名（A1.pdf、A2.pdf、A4.pdf、B6.pdf…），共 64 MB |
+| `文献笔记/` | 11 篇论文的要点笔记（md），编号与开题报告引用一一对应 |
+| 本 README | 论文清单、代码仓库、数据集、权重链接 |
+
+**配套的平台代码仓库**（热红外→可见光生成与评测系统，Streamlit 实现）：
+https://github.com/momomo714/thermal-visible-face-system
+
 ---
 
 ## 一、核心文献（3 篇）
 
 | 编号 | 年份 | 作者 | 论文 | 发表 | 一句话要点 | 链接 |
 |------|------|------|------|------|-----------|------|
-| A1 | 2026 | Li 等 | Frequency Routing and Identity Conditioning for Thermal-to-Visible Face Translation（FreqID-Control） | arXiv 预印本 | 冻结 FLUX 主干，频率路由 LoRA-MoE + 独立跨光谱身份条件；本项目主对象 | [arXiv:2610.17859](https://arxiv.org/abs/2610.17859) |
-| A2 | 2026 | Xia 等 | MTVDiff: Multimodal Conditional Latent Diffusion for Enhanced Thermal-to-Visible Face Translation | ECCV 2026 | 双分支交叉注意力融合热红外+深度+文本三模态；多模态对照 | [arXiv:2607.19886](https://arxiv.org/abs/2607.19886) · [会议页](https://eccv.eventhosts.cc/virtual/2026/poster/4826) |
-| A4 | 2023 | Nair 等 | T2V-DDPM: Thermal to Visible Face Translation using Denoising Diffusion Probabilistic Models | IEEE FG 2023 | 首个用条件 DDPM 做热转可见光人脸，含面向任务的加速推理；本项目基线 | [arXiv:2209.08814](https://arxiv.org/abs/2209.08814) |
+| A1 | 2026 | Li 等 | Frequency Routing and Identity Conditioning for Thermal-to-Visible Face Translation（FreqID-Control） | arXiv 预印本 | 冻结 FLUX 主干，频率路由 LoRA-MoE + 独立跨光谱身份条件；本项目主对象 | [全文PDF](文献PDF/A1.pdf) · [arXiv:2610.17859](https://arxiv.org/abs/2610.17859) |
+| A2 | 2026 | Xia 等 | MTVDiff: Multimodal Conditional Latent Diffusion for Enhanced Thermal-to-Visible Face Translation | ECCV 2026 | 双分支交叉注意力融合热红外+深度+文本三模态；多模态对照 | [全文PDF](文献PDF/A2.pdf) · [arXiv:2607.19886](https://arxiv.org/abs/2607.19886) · [会议页](https://eccv.eventhosts.cc/virtual/2026/poster/4826) |
+| A4 | 2023 | Nair 等 | T2V-DDPM: Thermal to Visible Face Translation using Denoising Diffusion Probabilistic Models | IEEE FG 2023 | 首个用条件 DDPM 做热转可见光人脸，含面向任务的加速推理；本项目基线 | [全文PDF](文献PDF/A4.pdf) · [arXiv:2209.08814](https://arxiv.org/abs/2209.08814) |
 
 ## 二、其余文献（8 篇）
 
 | 编号 | 年份 | 作者 | 论文 | 发表 | 一句话要点 | 链接 |
 |------|------|------|------|------|-----------|------|
-| B6 | 2022 | George 等 | Prepended Domain Transformer: Heterogeneous Face Recognition without Bells and Whistles | IEEE TIFS | 冻结 FR 模型前插轻量 PDT 块；随文发布主数据集 MCXFace | [arXiv:2210.06529](https://arxiv.org/abs/2210.06529) |
-| B7 | 2021 | Abdrakhmanova 等 | SpeakingFaces: A Large-Scale Multimodal Dataset of Voice Commands with Visual and Thermal Video Streams | Sensors | 142 人 3.8TB 严格对齐的热红外/可见光/音频数据集 | [arXiv:2012.02961](https://arxiv.org/abs/2012.02961) |
-| B8 | 2021 | Poster 等 | A Large-Scale, Time-Synchronized Visible and Thermal Face Dataset (ARL-VTF) | WACV 2021 | 395 人 54.9 万图，含官方 gallery/probe 协议，可作第三方泛化评测 | [arXiv:2101.02637](https://arxiv.org/abs/2101.02637) |
-| B9a | 2020 | Ho 等 | Denoising Diffusion Probabilistic Models (DDPM) | NeurIPS 2020 | 扩散模型奠基：前向加噪、反向去噪、简化训练目标；采样基础 | [arXiv:2006.11239](https://arxiv.org/abs/2006.11239) |
-| B9b | 2021 | Song 等 | Denoising Diffusion Implicit Models (DDIM) | ICLR 2021 | 非马尔可夫跳步采样，千步压到几十步；采样步数实验依据 | [arXiv:2010.02502](https://arxiv.org/abs/2010.02502) |
-| B10 | 2022 | Ho 等 | Classifier-Free Diffusion Guidance (CFG) | arXiv | 条件/无条件分数线性外推调节保真度与多样性；引导强度来源 | [arXiv:2207.12598](https://arxiv.org/abs/2207.12598) |
-| B11a | 2021 | Immidisetti 等 | Simultaneous Face Hallucination and Translation for Thermal to Visible Face Verification using Axial-GAN | IJCB 2021 | 低分辨率热红外直接生成高分辨率可见光；GAN 路线代表作 | [arXiv:2104.06534](https://arxiv.org/abs/2104.06534) |
-| B12 | 2024 | Wang 等 | DiffX: Guide Your Layout to Cross-Modal Generative Modeling | arXiv | 模态共享潜空间 + 联合模态嵌入，覆盖 MCXFace，有公开代码 | [arXiv:2407.15488](https://arxiv.org/abs/2407.15488) |
+| B6 | 2022 | George 等 | Prepended Domain Transformer: Heterogeneous Face Recognition without Bells and Whistles | IEEE TIFS | 冻结 FR 模型前插轻量 PDT 块；随文发布主数据集 MCXFace | [全文PDF](文献PDF/B6.pdf) · [arXiv:2210.06529](https://arxiv.org/abs/2210.06529) |
+| B7 | 2021 | Abdrakhmanova 等 | SpeakingFaces: A Large-Scale Multimodal Dataset of Voice Commands with Visual and Thermal Video Streams | Sensors | 142 人 3.8TB 严格对齐的热红外/可见光/音频数据集 | [全文PDF](文献PDF/B7.pdf) · [arXiv:2012.02961](https://arxiv.org/abs/2012.02961) |
+| B8 | 2021 | Poster 等 | A Large-Scale, Time-Synchronized Visible and Thermal Face Dataset (ARL-VTF) | WACV 2021 | 395 人 54.9 万图，含官方 gallery/probe 协议，可作第三方泛化评测 | [全文PDF](文献PDF/B8.pdf) · [arXiv:2101.02637](https://arxiv.org/abs/2101.02637) |
+| B9a | 2020 | Ho 等 | Denoising Diffusion Probabilistic Models (DDPM) | NeurIPS 2020 | 扩散模型奠基：前向加噪、反向去噪、简化训练目标；采样基础 | [全文PDF](文献PDF/B9a.pdf) · [arXiv:2006.11239](https://arxiv.org/abs/2006.11239) |
+| B9b | 2021 | Song 等 | Denoising Diffusion Implicit Models (DDIM) | ICLR 2021 | 非马尔可夫跳步采样，千步压到几十步；采样步数实验依据 | [全文PDF](文献PDF/B9b.pdf) · [arXiv:2010.02502](https://arxiv.org/abs/2010.02502) |
+| B10 | 2022 | Ho 等 | Classifier-Free Diffusion Guidance (CFG) | arXiv | 条件/无条件分数线性外推调节保真度与多样性；引导强度来源 | [全文PDF](文献PDF/B10.pdf) · [arXiv:2207.12598](https://arxiv.org/abs/2207.12598) |
+| B11a | 2021 | Immidisetti 等 | Simultaneous Face Hallucination and Translation for Thermal to Visible Face Verification using Axial-GAN | IJCB 2021 | 低分辨率热红外直接生成高分辨率可见光；GAN 路线代表作 | [全文PDF](文献PDF/B11a.pdf) · [arXiv:2104.06534](https://arxiv.org/abs/2104.06534) |
+| B12 | 2024 | Wang 等 | DiffX: Guide Your Layout to Cross-Modal Generative Modeling | arXiv | 模态共享潜空间 + 联合模态嵌入，覆盖 MCXFace，有公开代码 | [全文PDF](文献PDF/B12.pdf) · [arXiv:2407.15488](https://arxiv.org/abs/2407.15488) |
 
 ## 三、代码仓库（8 个）
 
