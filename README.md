@@ -55,7 +55,7 @@
 |------|------|------|
 | T2V-DDPM（THVIS） | 公开 | https://www.dropbox.com/sh/dimitdov2uvy785/AACu-pniISP89kkvBZvQfD7na?dl=0 |
 | T2V-DDPM（ARL-VTF） | 公开 | https://www.dropbox.com/sh/6ur7cuml3vnuffg/AAAVm32o2N6eRZbuEzahchxOa?dl=0 |
-| FreqID-Control（A1） | **未公开** | 论文为 2026-10 预印本，全文无代码/权重链接；需向作者或导师获取 |
+| FreqID-Control（A1） | **未公开** |  |
 
 ## 六、说明
 
